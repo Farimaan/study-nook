@@ -4051,6 +4051,10 @@
       dialog:not(.menu-dialog):not(.search-dialog) { width:calc(100vw - 12px); max-width:none; max-height:calc(100dvh - 12px); }
       .search-dialog { width:100vw; max-width:none; height:100dvh; max-height:100dvh; margin:0; border-radius:0; }
     }
+    .data-actions { flex-wrap:wrap; }
+    .data-actions [hidden], #syncChoice[hidden] { display:none; }
+    .sync-body { display:grid; gap:12px; padding:18px; }
+    .sync-body p { margin:0; color:var(--muted); font-size:12.5px; }
   </style>
 </head>
 
@@ -4396,6 +4400,17 @@
     <div class="sr-keys">↑ ↓ move · Enter open · Ctrl/⌘ Enter add to today · -word excludes · "exact phrase"</div>
   </dialog>
 
+  <dialog id="syncDialog" aria-label="Sync">
+    <div class="sync-body">
+      <strong>Sync with a private GitHub repository</strong>
+      <label class="gt-field"><span>Repository (username/name)</span><input class="gt-input" id="syncRepo" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="gt-field"><span>Access token</span><input class="gt-input" id="syncToken" type="password" autocomplete="off"></label>
+      <p id="syncStatus" aria-live="polite"></p>
+      <div class="gt-panel-actions" id="syncChoice" hidden><button type="button" class="secondary-button" id="syncUseRemote">Use GitHub copy</button><button type="button" class="secondary-button" id="syncUseLocal">Use this device’s copy</button></div>
+      <div class="gt-panel-actions"><button type="button" class="primary-button" id="syncConnect">Connect and sync</button><button type="button" class="secondary-button" id="syncOff">Disconnect</button><button type="button" class="secondary-button" id="syncClose">Close</button></div>
+    </div>
+  </dialog>
+
   <dialog id="dueDialog">
     <div class="modal-head">
       <div><h2>Due soon</h2><p class="dialog-hint" id="dueSub"></p></div>
@@ -4411,7 +4426,7 @@
       <div class="nav-label">my workspace</div>
       <nav class="quick-nav-list" id="quickNav" aria-label="Your workspace"></nav>
       <div class="nav-label">calendar</div><div class="pl-seg" id="calSeg" role="group" aria-label="Calendar"><button type="button" data-cal="gregorian">Gregorian</button><button type="button" data-cal="shamsi">Shamsi</button></div>
-      <div class="nav-label">your data</div><div class="data-actions"><button type="button" class="secondary-button" id="exportData">Export backup</button><button type="button" class="secondary-button" id="importData">Import</button><input type="file" id="importFile" accept=".json,application/json"></div>
+      <div class="nav-label">your data</div><div class="data-actions"><button type="button" class="secondary-button" id="exportData">Export backup</button><button type="button" class="secondary-button" id="importData">Import</button><button type="button" class="secondary-button" id="syncOpen">Sync</button><input type="file" id="importFile" accept=".json,application/json"></div>
       <div class="menu-bg" id="menuBg"></div>
       <div hidden><select id="examSortSelect"><option value="manual">m</option><option value="recent">r</option><option value="upcoming">u</option></select><nav id="examList"></nav><button id="addExamButton" type="button"></button></div>
       <div class="menu-note local-note"><span class="local-note-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></span><span class="local-note-copy">My study data<br>study-data.json</span></div>
@@ -4426,6 +4441,7 @@
       const DATA_API = '/api/data';
       /* On the laptop (server.py) data lives in study-data.json. Anywhere else it lives on this device. */
       const ON_DEVICE = !['127.0.0.1', 'localhost'].includes(location.hostname);
+      let dataFrozen = false, appLoaded = false, pushTimer = null, syncChain = Promise.resolve();
       function idb(mode, run) {
         return new Promise((resolve, reject) => {
           const open = indexedDB.open('study-nook', 1);
@@ -4458,7 +4474,11 @@
           await idbSet('covers', [...covers, cover]);
           return reply({ ok: true, url: cover });
         }
-        if (post) { await idbSet('data', JSON.parse(options.body)); return reply({ ok: true }); }
+        if (post) {
+          if (!dataFrozen) await idbSet('data', JSON.parse(options.body));
+          clearTimeout(pushTimer); pushTimer = setTimeout(() => syncNow(), 20000);
+          return reply({ ok: true });
+        }
         const data = await idbGet('data');
         return reply({ exists: Boolean(data), data: data || null });
       }
@@ -8510,11 +8530,106 @@
       $('dueDialog').addEventListener('click', e => { if (e.target === $('dueDialog')) $('dueDialog').close(); });
       { const baseSummary = renderGeneralSummary; renderGeneralSummary = function () { baseSummary.apply(this, arguments); renderDueChip(); }; }
 
+      /* ===== Sync through a private GitHub repository ===== */
+      const SYNC_KEYS = ['exams', 'generalTasks', 'plannerDays', 'habitRecords', 'habitDefaults', 'streakFreezeDates', 'streakFreezeExcludedDates', 'streakFreezeAuto', 'pageCovers', 'settings'];
+      const syncStatus = text => { $('syncStatus').textContent = text; };
+      async function gh(cfg, path, { missingOk, slow, accept, ...options } = {}) {
+        const r = await fetch(`https://api.github.com/repos/${cfg.repo}${path}`, { ...options, cache: 'no-store', signal: AbortSignal.timeout(slow ? 90000 : 10000),
+          headers: { Authorization: `Bearer ${cfg.token}`, Accept: accept || 'application/vnd.github+json' } });
+        if (!r.ok && !(missingOk && r.status === 404)) throw Object.assign(new Error(`GitHub ${r.status}`), { status: r.status });
+        return r;
+      }
+      async function upload(cfg, path, data, sha) {
+        const bytes = new TextEncoder().encode(JSON.stringify(data));
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
+        const r = await gh(cfg, `/contents/${path}`, { method: 'PUT', slow: true, body: JSON.stringify({ message: 'Sync study data', content: btoa(binary), sha: sha || undefined }) });
+        return (await r.json()).content.sha;
+      }
+      async function fingerprint(data) {   // study content only, so view preferences never cause a conflict
+        const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(SYNC_KEYS.map(k => data[k]))));
+        return Array.from(new Uint8Array(hash)).join('.');
+      }
+      async function runSync(choice) {
+        const cfg = await idbGet('sync');
+        if (!cfg || !navigator.onLine) return;
+        const root = await gh(cfg, '/contents/', { missingOk: true });
+        const remote = root.ok ? (await root.json()).find(f => f.name === 'study-data.json') : null;
+        const incoming = remote && remote.sha !== cfg.sha
+          ? await (await gh(cfg, `/git/blobs/${remote.sha}`, { accept: 'application/vnd.github.raw+json', slow: true })).json() : null;
+        await saveChain;
+        const local = await idbGet('data');
+        const mine = local ? await fingerprint(local) : '', theirs = incoming ? await fingerprint(incoming) : '';
+        const done = async (sha, base) => {
+          await idbSet('sync', { ...cfg, sha, base });
+          $('syncChoice').hidden = true; syncStatus(`Synced at ${new Date().toLocaleTimeString()}.`);
+        };
+        if (incoming && mine !== theirs) {
+          const edited = Boolean(local) && mine !== cfg.base;
+          if (edited && !choice) {
+            $('syncChoice').hidden = false;
+            syncStatus('This device and GitHub both have changes. Which should win? The other version is kept in the repository.');
+            openSync(); return;
+          }
+          if (!edited || choice === 'remote') {
+            if (edited) await upload(cfg, `backups/replaced-${Date.now()}.json`, local);
+            dataFrozen = true;
+            await idbSet('data', incoming);
+            await done(remote.sha, theirs);
+            if (appLoaded) location.reload(); else dataFrozen = false;
+            return;
+          }
+        } else if (incoming) { await done(remote.sha, theirs); return; }
+        if (local && (!remote || mine !== cfg.base)) await done(await upload(cfg, 'study-data.json', local, remote && remote.sha), mine);
+        else await done(cfg.sha, cfg.base);
+      }
+      function syncFailed(e) {
+        console.error(e);
+        const denied = e.status === 401 || e.status === 403 || e.status === 404;
+        syncStatus(denied ? 'GitHub refused access. Check the repository name, the token and its Contents permission.' : 'Sync did not finish. Your changes are saved on this device and will be tried again.');
+        if (e.status === 401 || e.status === 403) showToast('Sync stopped: check your token.');
+      }
+      function syncNow(choice) { syncChain = syncChain.then(() => runSync(choice)).catch(syncFailed); return syncChain; }
+      async function openSync() {
+        const cfg = await idbGet('sync');
+        if (cfg) { $('syncRepo').value = cfg.repo; $('syncToken').value = cfg.token; }
+        if ($('menuDialog').open) $('menuDialog').close();
+        if (!$('syncDialog').open) $('syncDialog').showModal();
+      }
+      async function connectSync() {
+        const repo = $('syncRepo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''), token = $('syncToken').value.trim();
+        if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) { syncStatus('Enter username/repository and the token.'); return; }
+        syncStatus('Connecting…');
+        try {
+          const info = await (await gh({ repo, token }, '')).json();
+          if (!info.private) { syncStatus('That repository is public. Use a private one so your data stays private.'); return; }
+        } catch (e) { syncFailed(e); return; }
+        const old = await idbGet('sync');
+        await idbSet('sync', old && old.repo === repo ? { ...old, token } : { repo, token });
+        await syncNow();
+      }
+      $('syncOpen').hidden = !ON_DEVICE;
+      $('syncOpen').addEventListener('click', openSync);
+      $('syncClose').addEventListener('click', () => $('syncDialog').close());
+      $('syncConnect').addEventListener('click', connectSync);
+      $('syncOff').addEventListener('click', async () => {
+        await idbSet('sync', null);
+        $('syncToken').value = ''; $('syncChoice').hidden = true; syncStatus('Disconnected. Your data stays on this device.');
+      });
+      $('syncUseRemote').addEventListener('click', () => syncNow('remote'));
+      $('syncUseLocal').addEventListener('click', () => syncNow('local'));
+      if (ON_DEVICE) {
+        document.addEventListener('visibilitychange', () => { if (appLoaded) syncNow(); });
+        window.addEventListener('online', () => syncNow());
+      }
+
       async function boot() {
         initializeNookDatePickers();
         initializeNookSelects();
         $('generalTaskDueDate').value = shiftDate(todayISO(), 7);
         $('generalTaskDueDate').dispatchEvent(new Event('change'));
+        if (ON_DEVICE) await Promise.race([syncNow(), new Promise(resume => setTimeout(resume, 6000))]);
+        appLoaded = true;
         try {
           const response = await api(DATA_API, { cache: 'no-store' });
           if (!response.ok) throw new Error(`Load failed (${response.status})`);
