@@ -4087,9 +4087,7 @@
     .timer-stage.is-fullscreen { position:fixed; inset:0; z-index:60; background:var(--bg); align-content:center; padding:24px; }
     .timer-stage:fullscreen .flip-clock, .timer-stage.is-fullscreen .flip-clock { --h:min(15vw, 42vh); cursor:pointer; }
     @media (max-width:600px) {
-      .menu-dialog { inset:0 !important; margin:auto !important; height:fit-content; max-height:calc(100dvh - 40px); width:min(340px, calc(100vw - 28px)); text-align:center; }
-      .menu-dialog .nav-label { text-align:center; }
-      .menu-dialog .nav-item, .menu-dialog .data-actions, .menu-dialog .pl-seg { justify-content:center; text-align:center; }
+      .menu-dialog { inset:0 !important; margin:auto !important; height:fit-content; max-height:calc(100dvh - 40px); width:min(340px, calc(100vw - 28px)); }
       .flip-clock { --h:clamp(44px, 12.5vw, 90px); gap:6px; }
       .timer-stage { padding-bottom:24px; }
       .timer-controls button { min-width:0; flex:1; }
