@@ -4101,6 +4101,46 @@
     :root { --s-emath:#d6b27a; --s-biology:#8fbf8a; }
     .nook-select:has(> select[data-s="emath"]) { --tag:var(--s-emath); }
     .nook-select:has(> select[data-s="biology"]) { --tag:var(--s-biology); }
+
+    /* Exam task cards: let long titles wrap on phones and keep the controls underneath. */
+    .task-row textarea.task-text-field {
+      display:block;
+      min-height:0;
+      resize:none;
+      overflow:hidden;
+      white-space:nowrap;
+      overflow-wrap:normal;
+    }
+    .exam-todo-title[dir="rtl"], .exam-todo-subject[dir="rtl"] {
+      direction:rtl;
+      text-align:right;
+    }
+    @media (max-width:760px) {
+      .task-subjects { gap:14px; }
+      .task-subject-card { padding:9px 10px !important; margin:4px 0; }
+      .task-subject-header { padding-bottom:6px; }
+      .task-table tr.task-row { padding:7px 5px 6px 12px; }
+      .task-row .task-title-wrap { width:100%; min-width:0; }
+      .task-row textarea.task-text-field {
+        width:100%;
+        white-space:pre-wrap;
+        overflow-wrap:anywhere;
+        text-overflow:clip;
+        line-height:1.45;
+      }
+      .task-row .task-meta-line {
+        display:flex !important;
+        flex-direction:column;
+        align-items:flex-start;
+        justify-content:flex-start;
+        gap:5px;
+        width:100%;
+        margin-top:7px;
+      }
+      .task-row .task-meta-left { width:100%; gap:4px 12px; }
+      .task-row .task-share-tools { flex-wrap:wrap; }
+      .task-row .task-log-button { margin:0; align-self:flex-start; }
+    }
   </style>
 </head>
 
@@ -5954,17 +5994,21 @@
             checkCell.append(checkTools);
 
             const textCell = document.createElement('td');
-            const text = input('text', task.text, 'Task description', 'task-text-field');
-            text.placeholder = 'Task name'; text.maxLength = 220;
-            text.addEventListener('input', () => { task.text = text.value; persist(); });
-            text.addEventListener('change', () => { task.text = text.value.trim(); text.value = task.text; persist(); updateTaskViews(); });
+            const text = document.createElement('textarea');
+            text.className = 'task-text-field'; text.value = task.text == null ? '' : String(task.text);
+            text.setAttribute('aria-label', 'Task description');
+            text.placeholder = 'Task name'; text.maxLength = 220; text.rows = 1;
+            const fitTaskTitle = () => { text.style.height = 'auto'; text.style.height = `${text.scrollHeight}px`; };
             // A Persian title moves the done checkbox to the right, next to the title (see .task-row.is-rtl).
             const syncRowDirection = () => row.classList.toggle('is-rtl', isRtlText(text.value));
-            text.addEventListener('input', syncRowDirection);
+            text.addEventListener('input', () => { task.text = text.value; syncRowDirection(); fitTaskTitle(); persist(); });
+            text.addEventListener('change', () => { task.text = text.value.trim(); text.value = task.text; syncRowDirection(); fitTaskTitle(); persist(); updateTaskViews(); });
+            text.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
             syncRowDirection();
             const taskTitleWrap = make('div', 'task-title-wrap');
             taskTitleWrap.append(text);
             textCell.append(taskTitleWrap);
+            requestAnimationFrame(fitTaskTitle);
             const shareTools = make('div', 'task-share-tools');
             const shareButton = make('button', 'task-share-button', 'Manage sharing');
             shareButton.type = 'button';
@@ -7006,9 +7050,9 @@
           const items = [];
           open.forEach(t => {
             if (!todoExpanded && shown >= TODO_PREVIEW_COUNT) return; shown++;
-            const b = make('button', 'exam-todo-item'); b.type = 'button';
-            const tt = make('span', 'exam-todo-title', t.text || 'Untitled task'); tt.dir = 'auto'; b.append(tt);
-            if (Number(t.targetQuestions) > 0) b.append(make('span', 'exam-todo-meta', `Q ${Math.round(taskActual(t, 'questionsSolved'))} / ${t.targetQuestions}`));
+            const b = make('button', 'exam-todo-item'); b.type = 'button'; b.dir = UI_LANG === 'fa' ? 'rtl' : 'ltr';
+            const tt = make('span', 'exam-todo-title', t.text || 'Untitled task'); tt.dir = UI_LANG === 'fa' ? 'rtl' : 'auto'; b.append(tt);
+            if (Number(t.targetQuestions) > 0) { const meta = make('span', 'exam-todo-meta', `Q ${Math.round(taskActual(t, 'questionsSolved'))} / ${t.targetQuestions}`); meta.dir = 'ltr'; b.append(meta); }
             b.addEventListener('click', () => {
               openExamView(exam.id);
               requestAnimationFrame(() => requestAnimationFrame(() => scrollToSearchTask(document.getElementById(taskRowAnchorId(exam.id, s.id, t.id)))));
@@ -7016,7 +7060,7 @@
             items.push(b);
           });
           if (!items.length) return;
-          const sub = make('div', 'exam-todo-subject', s.name || 'Untitled subject'); sub.dir = 'auto';
+          const sub = make('div', 'exam-todo-subject', s.name || 'Untitled subject'); sub.dir = UI_LANG === 'fa' ? 'rtl' : 'auto';
           todo.append(sub, ...items);
         });
         if (total > TODO_PREVIEW_COUNT) {
