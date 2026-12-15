@@ -677,8 +677,6 @@
     .sr-meta { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
     .sr-pill { border:0; border-radius:999px; padding:1px 9px; font-size:11.5px; background:var(--fill); color:var(--muted); }
     .sr-pill.tag { color:var(--tag, var(--muted)); background:color-mix(in srgb, var(--tag, #999) 14%, transparent); }
-    .sr-keys { padding:8px 20px 12px; font-size:11px; color:var(--quiet); }
-    @media (pointer:coarse) { .sr-keys { display:none; } }
     .search-day-log { grid-column:2 / -1; margin-top:8px; padding:10px 12px; border-radius:12px; background:var(--fill); font-size:11.5px; color:var(--muted); }
     .search-day-log .tiny-button { margin-top:6px; }
     #calSeg { margin:0 8px 12px; }
@@ -4039,7 +4037,16 @@
       .gt-icon, .close-button { min-width:40px; min-height:40px; }
       .gt-link, .tiny-button, .pl-seg button, .gt-chip { min-height:36px; }
     }
+    .analytics-chart-svg { touch-action:pan-y; }
+    @media (pointer:coarse) { .gt-title { min-height:40px; } }
     @media (max-width:600px) {
+      .in-controls, .in-row { gap:8px; }
+      .in-dates { flex-wrap:wrap; }
+      .in-nav span { min-width:0; flex:1; }
+      .in-row .nook-select { min-width:0; width:100%; }
+      .in-card { padding:12px 12px 10px; }
+      .in-chartwrap { min-height:210px; }
+      .in-tip { max-width:70vw; }
       body { overflow-x:clip; }
       .gt-row, .pl-card, .sr-row { grid-template-columns:24px minmax(0,1fr) !important; }
       .gt-row > .gt-actions, .pl-card > .gt-actions, .sr-row > .gt-actions { grid-column:2; justify-content:flex-end; }
@@ -4056,96 +4063,41 @@
     .sync-body { display:grid; gap:12px; padding:18px; }
     .sync-body p { margin:0; color:var(--muted); font-size:12.5px; }
   
-    /* ---------- Farsi / RTL (mirrored automatically) ---------- */
-html[dir="rtl"] .sidebar.collapsed{padding-left:0;padding-right:7px;padding-right:0;padding-left:7px}
-html[dir="rtl"] .nav-item,html[dir="rtl"] .add-exam{text-align:right}
-html[dir="rtl"] .task-list-controls select{padding:7px 9px 7px 26px}
-html[dir="rtl"] .sidebar.collapsed .brand-row{padding-left:0;padding-right:8px}
-html[dir="rtl"] .topbar{left:auto;right:42px;right:auto;left:42px}
-html[dir="rtl"] .page-cover{left:auto;right:calc((100% - (100cqw - var(--sidebar-width) - var(--main-gutter) - var(--main-gutter))) / 2 - var(--main-gutter));border-radius:0 0 10px 10px}
-html[dir="rtl"] .cover-image-tools{right:auto;left:13px}
-html[dir="rtl"] .cover-search-trigger{text-align:right}
-html[dir="rtl"] .task-shared-label{padding:2px 6px 2px 6px}
-html[dir="rtl"] .share-exam-option input:checked:after{left:auto;right:3px}
-html[dir="rtl"] .overview-stat:first-child{padding-left:0;padding-right:0}
-html[dir="rtl"] .overview-stat:last-child{padding-right:0;padding-left:0}
-html[dir="rtl"] .overview-stat+.overview-stat{border-left:none;border-right:1px solid transparent}
-html[dir="rtl"] .task-table{padding-left:0;padding-right:12px}
-html[dir="rtl"] .task-table th{text-align:right}
-html[dir="rtl"] .task-table td:first-child,html[dir="rtl"] .task-table th:first-child{padding-left:0;padding-right:2px}
-html[dir="rtl"] .task-check:checked:after{left:auto;right:2px}
-html[dir="rtl"] .notes-row td{padding:8px 42px 10px 10px}
-html[dir="rtl"] .daily-summary-stat:first-child{padding-left:0;padding-right:0}
-html[dir="rtl"] .daily-summary-stat:last-child{padding-right:0;padding-left:0}
-html[dir="rtl"] .daily-summary-stat+.daily-summary-stat{border-left:none;border-right:1px solid transparent}
-html[dir="rtl"] .habit-check-row input:checked:after{left:auto;right:3px}
-html[dir="rtl"] .calendar-day{text-align:right}
-html[dir="rtl"] .calendar-day-header{text-align:right}
-html[dir="rtl"] .calendar-day-number{padding-right:0;padding-left:1px}
-html[dir="rtl"] .calendar-activity-label{margin-left:0;margin-right:0}
-html[dir="rtl"] .calendar-day-activities{margin-left:0;margin-right:auto;text-align:left}
-html[dir="rtl"] .calendar-habit-progress-mini{margin-right:0;margin-left:4px;padding-right:0;padding-left:4px;border-right:none;border-left:1px solid transparent}
-html[dir="rtl"] .analytics-chart-legend{margin:9px 4px 0 0}
-html[dir="rtl"] .streak-freeze-history{padding-right:0;padding-left:3px}
-html[dir="rtl"] .streak-freeze-history-source{margin-left:0;margin-right:5px}
-html[dir="rtl"] .nook-date-input{padding:8px 12px 8px 34px !important}
-html[dir="rtl"] .nook-date-kicker{margin:0 2px 7px 0}
-html[dir="rtl"] .nook-date-day.today:not(.selected)::after{left:auto;right:50%}
-html[dir="rtl"] .delete-link{margin-right:0;margin-left:auto}
-html[dir="rtl"] .toast{left:auto;right:50%;right:auto;left:auto}
-@media(max-width:1000px){html[dir="rtl"] .topbar{left:auto;right:24px;right:auto;left:24px}}
-@media(max-width:700px){html[dir="rtl"] .sidebar.mobile-open .brand-row{padding-left:0;padding-right:9px}
-html[dir="rtl"] .sidebar{padding-left:0;padding-right:7px;padding-right:0;padding-left:7px}
-html[dir="rtl"] .sidebar .brand-row{padding-left:0;padding-right:8px}
-html[dir="rtl"] .topbar{left:auto;right:14px;right:auto;left:14px}
-html[dir="rtl"] .overview-stat+.overview-stat{border-left:none;border-right:0}
-html[dir="rtl"] .calendar-habit-progress-mini{margin-right:0;margin-left:3px;padding-right:0;padding-left:3px}}
-html[dir="rtl"] .cover-image-tools{right:auto;left:10px}
-html[dir="rtl"] .task-row > td:first-child{border-left:none;border-right:1px solid transparent;border-radius:0 8px 8px 0}
-html[dir="rtl"] .task-row > td:last-child{border-right:none;border-left:1px solid transparent;border-radius:8px 0 0 8px}
-@media (max-width: 1000px){html[dir="rtl"] .calendar-day-number::after{margin-left:0;margin-right:6px}}
-@media (max-width: 700px){html[dir="rtl"] .calendar-day-study-time{text-align:left}
-html[dir="rtl"] .cover-image-tools{right:auto;left:7px}}
-@media (max-width: 480px){html[dir="rtl"] .topbar{left:auto;right:10px;right:auto;left:10px}}
-html[dir="rtl"] .task-table td:first-child,html[dir="rtl"] .task-table th:first-child{padding-left:0;padding-right:7px}
-@media (max-width: 480px){html[dir="rtl"] .topbar{left:auto;right:10px;right:auto;left:10px}}
-html[dir="rtl"] .sidebar{border-radius:var(--r-lg) 0 0 var(--r-lg)}
-html[dir="rtl"] .exam-row.is-rtl .exam-row-meta{margin-right:0;margin-left:auto}
-html[dir="rtl"] .exam-view-head.is-rtl .exam-view-meta{text-align:left}
-html[dir="rtl"] .exam-view-head.is-rtl .exam-toolbar{margin-right:0;margin-left:auto}
-html[dir="rtl"] .task-table td[data-label]::before{margin:0 2px 3px 0}
-html[dir="rtl"] .task-row .task-text-field{margin-left:0;margin-right:-8px}
-html[dir="rtl"] .task-table tr.task-row{padding:10px 18px 8px 8px}
-html[dir="rtl"] .task-row .task-target-input,html[dir="rtl"] .task-row .task-log-input,html[dir="rtl"] .task-row .nook-date-input{margin-left:0;margin-right:-6px}
-html[dir="rtl"] .task-table td[data-label]::before{margin-left:0;margin-right:0}
-html[dir="rtl"] .nav-item.active::before{left:auto;right:0}
-html[dir="rtl"] .nav-drag-handle{right:auto;left:8px}
-@media (max-width: 1100px) and (min-width: 701px){html[dir="rtl"] .content{padding-left:0;padding-right:24px;padding-right:0;padding-left:24px}}
-html[dir="rtl"] .task-log-button{margin-right:0;margin-left:-10px}
-html[dir="rtl"] .flip-digit::after{left:auto;right:0;right:auto;left:0}
-html[dir="rtl"] .fd-half{left:auto;right:0;right:auto;left:0}
-html[dir="rtl"] .fd-half span{left:auto;right:0;right:auto;left:0}
-html[dir="rtl"] .sidebar{border-right:none;border-left:1px solid var(--line)}
-html[dir="rtl"] .page-cover{border-radius:0 0 11px 11px !important}
-html[dir="rtl"] input[type="checkbox"]:checked::after{left:auto !important;right:0 !important;right:auto !important;left:0 !important}
-html[dir="rtl"] .task-log-button{margin:2px auto 0 0;padding:4px 8px 4px 8px;text-align:left}
-html[dir="rtl"] .cover-search-trigger{text-align:right}
-html[dir="rtl"] .nook-select > select{left:auto;right:0}
-html[dir="rtl"] .nook-select .nook-select-trigger{padding:6px 12px 6px 10px}
-html[dir="rtl"] #examNameInput{padding:10px 8px 10px 8px}
-html[dir="rtl"] .gt-row{padding:10px 12px 10px 8px}
-html[dir="rtl"] .gt-panel-actions{margin-left:0;margin-right:auto}
-@media (max-width:560px){html[dir="rtl"] .gt-row{padding-left:0;padding-right:8px}}
-html[dir="rtl"] .pl-card{padding:12px 12px 14px 8px}
-@media (max-width: 560px){html[dir="rtl"] .pl-card{padding-left:0;padding-right:9px}}
-html[dir="rtl"] .pl-fill{left:auto;right:0}
-html[dir="rtl"] .in-body{padding-right:0;padding-left:4px}
-html[dir="rtl"] .in-legend i{margin-right:0;margin-left:6px}
-html[dir="rtl"] .sk-legend i{margin-right:0;margin-left:6px}
-html[dir="rtl"] .sk-switch i::after{left:auto;right:3px}
-html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !important;left:auto !important}
-    html[lang="fa"] * { letter-spacing:0 !important; text-transform:none !important; }
     #langSeg { margin:0 8px 12px; }
+    .page-location { display:none; margin:-8px 0 16px; }
+    body:not(:has(.content:not(.hidden))) .page-location { display:block; }
+    @media (max-width:700px) {
+      #plannerPage .heading-row { flex-wrap:wrap; }
+      #plannerPage .heading-actions { flex:1 1 100%; width:100%; }
+      #plannerPage .heading-actions > * { flex:1 1 auto; }
+      #plannerPage .pl-seg { display:flex; width:100%; max-width:100%; }
+      #plannerPage .pl-seg button { flex:1; }
+    }
+    .content h1 { font-size:clamp(24px, 2.4vw, 30px) !important; }
+    .subject-scope-box { margin:2px 0 10px; }
+    .subject-scope-text { display:block; width:100%; min-height:36px; resize:none; overflow:hidden; border:0 !important; border-radius:12px; padding:8px 11px; background:var(--fill) !important; color:var(--muted); font:inherit; font-size:13px; line-height:1.5; box-shadow:none !important; }
+    .subject-scope-text:hover { background:var(--fill-2) !important; }
+    .subject-scope-text:focus { background:var(--fill-2) !important; color:var(--text); outline:none; box-shadow:0 0 0 2px rgba(135,153,130,.5) !important; }
+    .subject-scope-text::placeholder { color:var(--quiet); }
+    .exam-view-body .exam-sub-head { margin-top:6px; }
+    .sr-scopes { display:grid; gap:3px; margin-top:6px; }
+    .sr-scope { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+    .sr-scope b { color:var(--text); font-weight:600; margin-inline-end:6px; }
+    .timer-stage:fullscreen > :not(.flip-clock), .timer-stage.is-fullscreen > :not(.flip-clock) { display:none !important; }
+    .timer-stage.is-fullscreen { position:fixed; inset:0; z-index:60; background:var(--bg); align-content:center; padding:24px; }
+    .timer-stage:fullscreen .flip-clock, .timer-stage.is-fullscreen .flip-clock { --h:min(15vw, 42vh); cursor:pointer; }
+    @media (max-width:600px) {
+      .menu-dialog { inset:0 !important; margin:auto !important; height:fit-content; max-height:calc(100dvh - 40px); width:min(340px, calc(100vw - 28px)); text-align:center; }
+      .menu-dialog .nav-label { text-align:center; }
+      .menu-dialog .nav-item, .menu-dialog .data-actions, .menu-dialog .pl-seg { justify-content:center; text-align:center; }
+      .flip-clock { --h:clamp(44px, 12.5vw, 90px); gap:6px; }
+      .timer-stage { padding-bottom:24px; }
+      .timer-controls button { min-width:0; flex:1; }
+      .timer-log { flex-direction:column; align-items:stretch; }
+      .timer-log input, .timer-log .nook-select { width:100%; max-width:none; }
+    }
+    /* explainer / helper text is hidden everywhere */
+    .subtitle, .in-hint, .dialog-hint, .field-help, .pm-legend-note, .planner-hint, .menu-bg-note { display:none !important; }
     #trackSeg { margin:0 8px 12px; display:grid; grid-template-columns:1fr 1fr; }
     #trackSeg button { white-space:normal; line-height:1.25; }
     :root { --s-emath:#d6b27a; --s-biology:#8fbf8a; }
@@ -4161,10 +4113,6 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
     <main class="main">
       <header class="topbar">
         <div class="topbar-left"><button class="icon-button" id="menuButton" aria-label="Open menu" aria-haspopup="dialog" title="Menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-          <div>
-            <div class="breadcrumbs" id="breadcrumbs">my nook / routine</div>
-            <div class="page-context" id="pageContext">Habit tracker</div>
-          </div>
         </div>
         <div class="topbar-right">
           <button class="due-chip hidden" id="dueChip" type="button" aria-haspopup="dialog" aria-label="School tasks due soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><strong id="dueChipCount">0</strong><span class="due-chip-label">due soon</span></button>
@@ -4181,6 +4129,10 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
           <div class="top-date" id="todayLabel"></div>
         </div>
       </header>
+      <div class="page-location">
+        <div class="breadcrumbs" id="breadcrumbs">my nook / routine</div>
+        <div class="page-context" id="pageContext">Habit tracker</div>
+      </div>
 
       <section class="content hidden" id="examPage">
         <div class="eyebrow">EXAMS</div>
@@ -4231,7 +4183,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
 
       <section class="content hidden planner-page" id="plannerPage">
         <div class="eyebrow">MY PLAN</div>
-        <div class="heading-row"><h1>Day planner</h1><div class="heading-actions"><div class="pl-seg" id="plannerViewSeg" role="group" aria-label="Planner view"><button type="button" data-view="day">Day</button><button type="button" data-view="month">Month</button><button type="button" data-view="insights">Insights</button></div></div></div>
+        <div class="heading-row"><h1>Planner</h1><div class="heading-actions"><div class="pl-seg" id="plannerViewSeg" role="group" aria-label="Planner view"><button type="button" data-view="day">Day</button><button type="button" data-view="month">Month</button><button type="button" data-view="insights">Insights</button></div></div></div>
 
         <div id="plDay">
           <div class="pl-bar">
@@ -4315,7 +4267,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
             <div class="calendar-toolbar"><button class="habit-day-nav" id="plannerPrev" type="button" aria-label="Previous month">‹</button><button class="secondary-button habit-today" id="plannerToday" type="button">Today</button><button class="habit-day-nav" id="plannerNext" type="button" aria-label="Next month">›</button></div>
           </div>
           <div class="task-log-summary" id="plannerMonthStats"></div>
-          <div class="pm-grid" id="plannerCalendar" aria-label="Day planner calendar"></div>
+          <div class="pm-grid" id="plannerCalendar" aria-label="Planner calendar"></div>
           <div class="pm-legend" aria-hidden="true"><span>Less study</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span><span class="pm-legend-note">✓ tasks done / planned · dots = habits</span></div>
         </section>
       </section>
@@ -4493,7 +4445,6 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
     <div class="sr-filters"><div class="pl-seg sm" id="srStatus" role="group" aria-label="Status"><button type="button" data-st="all">All</button><button type="button" data-st="open">To do</button><button type="button" data-st="done">Done</button></div><div class="gt-chips" id="srSubjects"></div></div>
     <div class="sr-summary" id="taskSearchSummary" aria-live="polite"></div>
     <div class="sr-results" id="taskSearchResults"></div>
-    <div class="sr-keys">↑ ↓ move · Enter open · Ctrl/⌘ Enter add to today · -word excludes · "exact phrase"</div>
   </dialog>
 
   <dialog id="syncDialog" aria-label="Sync">
@@ -4539,6 +4490,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
       const DATA_API = '/api/data';
       /* On the laptop (server.py) data lives in study-data.json. Anywhere else it lives on this device. */
       const ON_DEVICE = !['127.0.0.1', 'localhost'].includes(location.hostname);
+      let lastTap = 0; document.addEventListener('pointerdown', () => { lastTap = Date.now(); }, true);
       let dataFrozen = false, appLoaded = false, pushTimer = null, syncChain = Promise.resolve();
       function idb(mode, run) {
         return new Promise((resolve, reject) => {
@@ -4638,7 +4590,6 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
       }
       let settings = {};
       let UI_LANG = localStorage.getItem('sn-lang') === 'fa' ? 'fa' : 'en';
-      const faDigits = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
       const SH_MONTHS = ['Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar', 'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'];
       const SH_BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
       const isShamsi = () => settings.calendar === 'shamsi';
@@ -4664,6 +4615,8 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
       function calParts(iso, sh = isShamsi()) { if (sh) return shParts(iso); const [y, m, d] = iso.split('-').map(Number); return { y, m, d }; }
       const calDay = iso => calParts(iso).d;
       const monthKey = (iso, sh) => { const p = calParts(iso, sh); return `${p.y}-${p.m}`; };
+      const weekIdx = d => ((typeof d === 'string' ? parseISO(d) : d).getDay() + (isShamsi() ? 1 : 6)) % 7;   // days since the week began
+      const weekNames = short => (isShamsi() ? ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']).map(n => short ? n.slice(0, 2) : n);
       const monthStart = iso => shiftDate(iso, 1 - calDay(iso));
       function addMonths(iso, n) {
         let s = monthStart(iso);
@@ -4674,12 +4627,11 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
       function addYears(iso, n) { const y = calParts(iso).y + n; return isShamsi() ? isoOfDay(nowruz(y)) : `${y}-01-01`; }   // first day of that year
       function formatDate(s, opts = { month: 'long', day: 'numeric' }) {
         const d = parseISO(s); if (!d) return '';
-        const fa = UI_LANG === 'fa';
-        if (!isShamsi()) return new Intl.DateTimeFormat(fa ? 'fa-IR-u-ca-gregory' : undefined, opts).format(d);
-        const p = shParts(s), num = n => fa ? faDigits(n) : n;
-        const text = [opts.day ? num(p.d) : '', opts.month ? (fa ? SH_FA : SH_MONTHS)[p.m - 1] : '', opts.year ? num(p.y) : ''].filter(Boolean).join(' ');
-        const wd = opts.weekday ? new Intl.DateTimeFormat(fa ? 'fa-IR' : 'en-US', { weekday: opts.weekday }).format(d) : '';
-        return [wd, text].filter(Boolean).join(fa ? '، ' : ', ');
+        if (!isShamsi()) return new Intl.DateTimeFormat(undefined, opts).format(d);
+        const p = shParts(s);
+        const text = [opts.day ? p.d : '', opts.month ? SH_MONTHS[p.m - 1] : '', opts.year ? p.y : ''].filter(Boolean).join(' ');
+        const wd = opts.weekday ? new Intl.DateTimeFormat('en-US', { weekday: opts.weekday }).format(d) : '';
+        return [wd, text].filter(Boolean).join(', ');
       }
       function dayDiff(s) {
         const d = parseISO(s); if (!d) return null;
@@ -5399,7 +5351,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         const quick = $('quickNav'); quick.replaceChildren();
         const quickItems = {
           general: { icon: 'general', label: 'School general tasks', click: () => { activePage = 'general'; render(); } },
-          planner: { icon: 'planner', label: 'Day planner', click: () => { activePage = 'planner'; render(); } },
+          planner: { icon: 'planner', label: 'Planner', click: () => { activePage = 'planner'; render(); } },
           exam: { icon: 'exam', label: 'Exams', click: () => { activePage = 'exam'; render(); } },
           timer: { icon: 'timer', label: 'Timer', click: () => { activePage = 'timer'; render(); } }
         };
@@ -5499,7 +5451,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
       function insightsRange() {
         const today = todayISO(), now = parseISO(today), p = insights.period;
         let start, end;
-        if (p === 'weekly') { start = shiftDate(shiftDate(today, -((now.getDay() + 1) % 7)), insights.offset * 7); end = shiftDate(start, 6); }
+        if (p === 'weekly') { start = shiftDate(shiftDate(today, -weekIdx(now)), insights.offset * 7); end = shiftDate(start, 6); }
         else if (p === 'monthly') { start = addMonths(today, insights.offset); end = shiftDate(addMonths(start, 1), -1); }
         else if (p === 'yearly') { start = addYears(today, insights.offset); end = shiftDate(addYears(start, 1), -1); }
         else {
@@ -5620,12 +5572,13 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         const unit = forceUnit || (all.length <= 62 ? 'day' : all.length <= 400 ? 'week' : 'month');
         if (unit === 'day') return { unit, list: all.map(d => make1([d], formatDate(d, { weekday: 'short' }), String(calDay(d)), formatDate(d, { weekday: 'long', month: 'long', day: 'numeric' }))) };
         const groups = new Map();
-        all.forEach(d => { const k = unit === 'week' ? shiftDate(d, -((parseISO(d).getDay() + 1) % 7)) : monthKey(d); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(d); });
+        all.forEach(d => { const k = unit === 'week' ? shiftDate(d, -weekIdx(d)) : monthKey(d); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(d); });
         return { unit, list: [...groups.values()].map(dates => make1(dates, unit === 'week' ? formatDate(dates[0], { month: 'short', day: 'numeric' }) : formatDate(dates[0], { month: 'short' }), '',
           unit === 'week' ? `Week of ${formatDate(dates[0], { month: 'long', day: 'numeric' })}` : formatDate(dates[0], { month: 'long', year: 'numeric' }))) };
       }
+      let lastChartW = 0;
       function renderInActivity(r, cmp, D) {
-        const wrap = $('inChart'); wrap.replaceChildren();
+        const wrap = $('inChart'); wrap.replaceChildren(); lastChartW = wrap.clientWidth;
         const hoursMode = insights.mode !== 'questions', color = hoursMode ? IN_C.h : IN_C.q;
         const { unit, list } = inBuckets(r, D), n = list.length;
         const prevRange = { period: 'custom', start: cmp.start, end: cmp.end, days: cmp.days };   // already the full previous period
@@ -5639,7 +5592,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         const pt = $('inPrevToggle'); pt.setAttribute('aria-pressed', String(insights.showPrev)); pt.textContent = insights.showPrev ? 'Hide previous period' : 'Show previous period';
         $('inActivityHint').textContent = `${{ day: 'One bar per day', week: 'One bar per week', month: 'One bar per month' }[unit]}${prev.length ? ', previous period faded beside it' : ''}`;
         if (!list.some(b => val(b) > 0) && !prev.some(b => val(b) > 0)) { wrap.append(make('div', 'analytics-chart-empty', 'Nothing logged in this period yet.')); return; }
-        const W = 900, H = 290, two = n <= 10 && unit === 'day', m = { t: 16, r: 14, b: two ? 46 : 32, l: 48 };
+        const phone = lastChartW > 0 && lastChartW < 560, W = lastChartW > 0 ? Math.max(280, lastChartW) : 900, H = phone ? 230 : 290, two = n <= 10 && unit === 'day', m = { t: 16, r: phone ? 8 : 14, b: two ? 46 : 32, l: phone ? 40 : 48 };
         const pw = W - m.l - m.r, ph = H - m.t - m.b, step = pw / n, TICKS = 4;
         const ax = inAxis(Math.max(1, ...list.map(val), ...prev.map(val)), TICKS, hoursMode);
         const elapsed = list.filter(b => !b.future), avg = elapsed.length ? elapsed.reduce((s0, b) => s0 + val(b), 0) / elapsed.length : 0;
@@ -5662,7 +5615,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
           svg.append(svgNode('line', { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: IN_C.habit, 'stroke-dasharray': '5 5', 'stroke-width': 1.4, opacity: .9 }));
           svg.append(svgNode('text', { x: W - m.r - 4, y: y - 6, 'text-anchor': 'end', fill: IN_C.habit, 'font-size': 11 }, `Average ${hoursMode ? fmtH(avg / 60) : Math.round(avg).toLocaleString()}${unit === 'day' ? ' / day' : ` / ${unit}`}`));
         }
-        const every = Math.ceil(n / 14);
+        const every = phone ? Math.ceil(n / Math.max(2, Math.floor(pw / (unit === 'day' ? (two ? 44 : 26) : 54)))) : Math.ceil(n / 14);
         list.forEach((b, i) => {
           if (i % every) return; const x = m.l + (i + .5) * step;
           if (two) { svg.append(svgNode('text', { x, y: H - m.b + 17, 'text-anchor': 'middle', fill: '#aaa99f', 'font-size': 11 }, b.label)); svg.append(svgNode('text', { x, y: H - m.b + 33, 'text-anchor': 'middle', fill: b.today ? IN_C.h : '#c8c4b8', 'font-size': 12, 'font-weight': 600 }, b.sub)); }
@@ -5672,7 +5625,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         const tip = make('div', 'in-tip hidden');
         const showVal = b => hoursMode ? (b.h > 0 ? fmtH(b.h) : '—') : Math.round(b.q).toLocaleString();
         const at = ev => { const rc = svg.getBoundingClientRect(); return Math.min(n - 1, Math.max(0, Math.floor(((ev.clientX - rc.left) / (rc.width || 1) * W - m.l) / step))); };
-        hit.addEventListener('pointermove', ev => {
+        ['pointermove', 'pointerdown'].forEach(evt => hit.addEventListener(evt, ev => {
           const i = at(ev), b = list[i], pb = prev[i]; hover.setAttribute('x', m.l + i * step); hover.setAttribute('visibility', 'visible');
           const lines = [make('strong', '', b.tip)];
           if (b.future) lines.push(make('span', '', 'Not yet'));
@@ -5682,8 +5635,8 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
           }
           if (pb) lines.push(make('span', '', `Previous (${pb.tip}): ${showVal(pb)}`));
           tip.replaceChildren(...lines); tip.classList.remove('hidden'); tip.style.left = Math.min(84, Math.max(16, (m.l + (i + .5) * step) / W * 100)) + '%';
-        });
-        hit.addEventListener('pointerleave', () => { hover.setAttribute('visibility', 'hidden'); tip.classList.add('hidden'); });
+        }));
+        hit.addEventListener('pointerleave', ev => { if (ev.pointerType === 'touch') return; hover.setAttribute('visibility', 'hidden'); tip.classList.add('hidden'); });
         wrap.append(svg, tip);
       }
 
@@ -5878,6 +5831,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         renderInActivity(r, cmp, D); renderInSubjects(r, cmp); renderInExams(D); renderInPast(D); renderInHabits(r, cmp, D, hs);
       }
       /* Called from the many places that change study data; only does work while Insights is on screen. */
+      window.addEventListener('resize', () => { const w = $('inChart').clientWidth; if (w && w !== lastChartW && activePage === 'planner' && plannerView === 'insights') renderInsights(); });
       function renderStudyAnalytics() { if (activePage === 'planner' && plannerView === 'insights') renderInsights(); }
 
       /* The habit tracker shows dated activity from exams and general school tasks. */
@@ -5956,6 +5910,14 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
           const subjectTaskCount = make('div', 'task-count', `${subject.tasks.filter(t => t.done).length}/${subject.tasks.length} done`);
           head.append(subjectTaskCount);
           card.append(head);
+          const scopeBox = make('div', 'subject-scope-box'), scope = document.createElement('textarea');
+          scope.className = 'subject-scope-text'; scope.rows = 1; scope.maxLength = 400; scope.value = subject.scope || '';
+          scope.placeholder = 'What’s on this exam: pages, chapters, lectures…'; scope.setAttribute('aria-label', `What’s on this exam: ${subject.name}`);
+          scope.dir = UI_LANG === 'fa' ? 'rtl' : 'auto'; if (UI_LANG === 'fa') head.dir = 'rtl';
+          const fit = () => { scope.style.height = 'auto'; scope.style.height = scope.scrollHeight + 'px'; };
+          scope.addEventListener('input', fit);
+          scope.addEventListener('change', () => { subject.scope = scope.value.trim(); persist(); });
+          scopeBox.append(scope); card.append(scopeBox); requestAnimationFrame(fit);
 
           const wrap = make('div', 'task-table-wrap'), table = make('table', 'task-table'), cols = document.createElement('colgroup');
           ['col-check', 'col-task', 'col-progress', 'col-target-q', 'col-log', 'col-date', 'col-delete'].forEach(c => cols.append(make('col', c)));
@@ -6334,7 +6296,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
           return doc(e.task.text || 'Untitled task', [...subjects, ...e.placements.map(p => p.exam.name), e.general ? 'school general' : '', dateWords(date), ...e.placements.map(p => dateWords(p.exam.date))].join(' '),
             subjects.map(s => SUBJECT_FA[s] || '').join(' '), { type: 'task', entry: e, subjects, done });
         });
-        const examDocs = exams.map(e => doc(e.name || 'Untitled exam', `${e.subjects.map(s => s.scope).join(' ')} ${dateWords(e.date)}`, '', { type: 'exam', exam: e }));
+        const examDocs = exams.map(e => doc(e.name || 'Untitled exam', `${e.subjects.map(s => `${s.name} ${s.scope}`).join(' ')} ${dateWords(e.date)}`, '', { type: 'exam', exam: e }));
         const notes = Object.entries(plannerDays).filter(([, d]) => d.notes.trim()).map(([date, d]) =>
           doc(d.notes.replace(/\[\[\/?[a-z]+\]\]|\*\*|==(\{[ygpb]\})?/g, '').replace(/\s+/g, ' '), dateWords(date), '', { type: 'note', date }));
         return [...tasks, ...examDocs, ...notes];
@@ -6365,7 +6327,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         const row = make('div', 'sr-row' + (d.done ? ' done' : '')), main = make('div', 'gt-main'), title = make('div', 'sr-title'), meta = make('div', 'sr-meta'), acts = make('div', 'gt-actions');
         row.dir = isRtlText(d.title) ? 'rtl' : 'ltr'; meta.dir = 'ltr';
         const button = (cls, text, fn, tip) => { const b = make('button', cls, text); b.type = 'button'; if (tip) { b.title = tip; b.setAttribute('aria-label', tip); } b.addEventListener('click', ev => { ev.stopPropagation(); fn(); }); return b; };
-        let lead = make('span', 'sr-ico'), open, plan = null, shown = d.title;
+        let lead = make('span', 'sr-ico'), open, plan = null, shown = d.title, extra = null;
         if (d.type === 'task') {
           const e = d.entry, t = e.task;
           open = () => e.general ? goToGeneralTask(t.id) : goToSearchExam(e.placements[0].exam.id, e.placements[0].subject.id, t.id);
@@ -6389,6 +6351,11 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
           open = () => { closeTaskSearch(); activeExamId = d.exam.id; activePage = 'exam'; render(); };
           lead.innerHTML = ICONS.exam;
           meta.append(make('span', 'sr-pill', parseISO(d.exam.date) ? `${formatDate(d.exam.date, { month: 'short', day: 'numeric', year: 'numeric' })} · ${examWhen(d.exam)}` : 'No date'));
+          const hits = d.exam.subjects.filter(s => (s.scope || '').trim() && terms.some(t => foldText(`${s.name} ${s.scope}`).s.includes(t))).slice(0, 3);
+          if (hits.length) {
+            extra = make('div', 'sr-scopes');
+            hits.forEach(s => { const line = make('div', 'sr-scope'); line.dir = 'auto'; line.append(make('b', '', s.name)); highlightInto(line, s.scope, terms); extra.append(line); });
+          }
         } else {
           open = () => goToDay(d.date);
           lead.innerHTML = ICONS.planner;
@@ -6400,7 +6367,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         }
         highlightInto(title, shown, terms);
         acts.append(button('gt-icon', '↗', open, 'Open'));
-        main.append(title, meta); row.append(lead, main, acts);
+        main.append(title, meta); if (extra) main.append(extra); row.append(lead, main, acts);
         row.addEventListener('click', ev => { if (!ev.target.closest('.search-day-log')) open(); });
         return { el: row, open, plan };
       }
@@ -6444,7 +6411,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         const of = type => found.filter(x => x.d.type === type).map(x => x.d);
         group(raw ? 'Tasks' : 'Up next', of('task').slice(0, raw ? 40 : 8));
         group('Exams', of('exam')); group('Day notes', of('note').slice(0, 15));
-        $('taskSearchSummary').textContent = raw ? `${found.length} result${found.length === 1 ? '' : 's'}${note}` : 'Farsi or English. Semi-spaces, spacing and small typos are forgiven.';
+        $('taskSearchSummary').textContent = raw ? `${found.length} result${found.length === 1 ? '' : 's'}${note}` : '';
         if (!box.childElementCount) box.append(make('div', 'day-task-empty', raw ? 'Nothing matches. Try fewer words, or set the filter to All.' : 'Nothing coming up. Start typing to search.'));
         setSearchRow(0);
       }
@@ -6848,8 +6815,8 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         // the last five weeks, one square per day
         const activity = studyActivityDates(), details = effectiveStreakFreezeDetails(), frozen = new Set(details.map(d => d.date)), examDays = examDaySet();
         const D = insightsData(), cal = $('streakCal'); cal.replaceChildren();
-        ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'].forEach(d => cal.append(make('div', 'sk-wd', d)));
-        const first = shiftDate(shiftDate(today, -((parseISO(today).getDay() + 1) % 7)), -28);
+        weekNames().forEach(d => cal.append(make('div', 'sk-wd', d)));
+        const first = shiftDate(shiftDate(today, -weekIdx(today)), -28);
         for (let i = 0; i < 35; i++) {
           const iso = shiftDate(first, i), cell = make('div', 'sk-day');
           const status = iso > today ? 'future' : activity.has(iso) ? 'studied' : frozen.has(iso) ? 'frozen' : examDays.has(iso) ? 'exam' : 'missed';
@@ -6910,7 +6877,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         return pageCovers[scope] || '';
       }
       /* The cover image of the current page is now a fixed, desktop-style background behind the glass panel. */
-      const BG_LABEL = { general: 'School tasks', planner: 'Day planner', timer: 'Timer' };
+      const BG_LABEL = { general: 'School tasks', planner: 'Planner', timer: 'Timer' };
       function applyBackground() {
         const layer = $('bgLayer'); if (!layer) return;
         const url = coverForScope(activePage);
@@ -7086,13 +7053,10 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
       }
       function fillExamBody(exam, sec) {
         const body = sec.querySelector('.exam-body'); body.replaceChildren();
-        const cov = make('div', 'exam-cov');
-        cov.innerHTML = '<div class="exam-sub-head"><h3>What’s on this exam</h3><button class="tiny-button cov-toggle" type="button"></button></div><div class="cov-body"><div class="subject-list cov-list"></div></div>';
         const head = make('div', 'exam-sub-head'); head.append(make('h3', '', 'Tasks by subject'));
         const host = make('div', 'tasks-host');
-        body.append(cov, head, host);
-        cov.querySelector('.cov-toggle').addEventListener('click', () => { exam.coverageVisible = !exam.coverageVisible; persist(); renderCoverage(exam, sec); });
-        renderCoverage(exam, sec); renderTasks(exam, host);
+        body.append(head, host);
+        renderTasks(exam, host);
       }
       /* The exam popup: one exam at a time, same content the old expandable section held. */
       function fillExamView(exam) {
@@ -7230,10 +7194,10 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
       function renderPlannerCalendar() {
         const grid = $('plannerCalendar'); grid.replaceChildren();
         $('plannerMonthTitle').textContent = formatDate(plannerAnchor, { month: 'long', year: 'numeric' });
-        ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'].forEach(d => grid.append(make('div', 'pm-wd', d)));
+        weekNames().forEach(d => grid.append(make('div', 'pm-wd', d)));
         const resolve = plannerResolver(), today = todayISO();
         const first = monthStart(plannerAnchor), days = dayNo(addMonths(first, 1)) - dayNo(first);
-        const offset = (parseISO(first).getDay() + 1) % 7;
+        const offset = weekIdx(first);
         const total = Math.ceil((offset + days) / 7) * 7;
         const sum = { min: 0, active: 0, q: 0, planned: 0, done: 0 };
         for (let cell = 0; cell < total; cell++) {
@@ -7291,7 +7255,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
       }
       function renderPlannerWeek(resolve) {
         const box = $('plannerWeek'); box.replaceChildren();
-        const start = shiftDate(plannerDate, -((parseISO(plannerDate).getDay() + 1) % 7));   // weeks start on Saturday, like the month grid
+        const start = shiftDate(plannerDate, -weekIdx(plannerDate));   // Monday in Gregorian, Saturday in Shamsi
         for (let i = 0; i < 7; i++) {
           const iso = shiftDate(start, i), day = plannerDays[iso];
           const b = make('button', 'pl-wd' + (iso === plannerDate ? ' selected' : '') + (iso === todayISO() ? ' is-today' : '') + (exams.some(x => x.date === iso) ? ' exam-day' : ''));
@@ -7753,7 +7717,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
           row.append(make('span', 'task-log-date', 'Earlier total'), make('span', 'task-log-vals', [legacyH > 0 ? formatDuration(legacyH) : '', legacyQ > 0 ? `${Math.round(legacyQ)} Q` : ''].filter(Boolean).join(' · ')), make('span'));
           list.append(row);
         }
-        if (!list.childElementCount) list.append(make('div', 'day-task-empty', general ? 'Nothing logged yet. Use “Log time” on the task, the Day planner or the timer.' : 'Nothing logged yet. Log study time and solved questions from the Day planner.'));
+        if (!list.childElementCount) list.append(make('div', 'day-task-empty', general ? 'Nothing logged yet. Use “Log time” on the task, the Planner or the timer.' : 'Nothing logged yet. Log study time and solved questions from the Day planner.'));
         taskLogDialog.showModal();
       }
       $('closeTaskLogDialog').addEventListener('click', () => taskLogDialog.close());
@@ -7890,10 +7854,16 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
         if (asked > add) msg += add > 0 ? ` The task’s question limit capped it at ${add}.` : ' No questions were left to log for this task.';
         qInput.value = ''; afterLogChange(); showToast(msg); timerReset();
       });
-      $('timerFullscreen').addEventListener('click', () => {
+      {
         const stage = $('timerStage');
-        if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen();
-      });
+        const leave = () => { stage.classList.remove('is-fullscreen'); if (document.fullscreenElement) document.exitFullscreen(); };
+        $('timerFullscreen').addEventListener('click', () => {
+          if (stage.requestFullscreen) stage.requestFullscreen().catch(() => stage.classList.add('is-fullscreen'));
+          else stage.classList.add('is-fullscreen');   // iPhones have no fullscreen API
+        });
+        $('flipClock').addEventListener('click', () => { if (document.fullscreenElement || stage.classList.contains('is-fullscreen')) leave(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') stage.classList.remove('is-fullscreen'); });
+      }
       renderTimerClock(false); renderTimerControls(); timerEnsureInterval();
 
       function render() {
@@ -7918,7 +7888,7 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
           renderGeneralTasks();
         } else if (isPlanner) {
           $('breadcrumbs').textContent = 'my nook / planning';
-          $('pageContext').textContent = 'Day planner';
+          $('pageContext').textContent = 'Planner';
           renderPageCover('planner');
           loadPlannerLines(); renderPlanner(true);
         } else if (isTimer) {
@@ -7947,319 +7917,40 @@ html[dir="rtl"] .topbar{left:auto !important;right:auto !important;right:auto !i
       function closeDialog() { dialog.close(); }
 
       /* The menu: one button in the top bar opens a popup with the places you can go (and the page background). */
-      /* ===== Language: English / Farsi (RTL) ===== */
-      const FA_PAIRS = `
-+ New task=+ کار جدید
-Add a task…=افزودن کار…
-Add task=افزودن کار
-A task needs a name.=کار باید نام داشته باشد.
-Access token=توکن دسترسی
-Active days · last 7=روزهای فعال · ۷ روز اخیر
-Add a subject above.=بالا یک درس اضافه کنید.
-Add an exam=افزودن آزمون
-＋ Add an exam=＋ افزودن آزمون
-＋ Add habit=＋ افزودن عادت
-Add to log=افزودن به گزارش
-Add your first exam to start planning.=برای شروع برنامه‌ریزی، اولین آزمون را اضافه کنید.
-Added to today’s plan.=به برنامه امروز اضافه شد.
-All=همه
-All subjects=همه درس‌ها
-All tasks=همه کارها
-Already in today’s plan.=از قبل در برنامه امروز است.
-Arabic=عربی
-Behind pace=عقب‌تر از برنامه
-Blue highlight=هایلایت آبی
-By subject=بر اساس درس
-Calculus=حسابان
-Precalculus=پیش‌حسابان
-Mathematics=ریاضی
-Basics of Mathematics=ریاضی پایه
-Biology=زیست‌شناسی
-Geology=زمین‌شناسی
-Empirical Sciences=تجربی
-Physics and Mathematics=ریاضی-فیزیک
-field=رشته
-Basics of Geometry=مبانی هندسه
-Statistics and Probability=آمار و احتمال
-Basics of Physics=فیزیک پایه
-Basics of Chemistry=شیمی پایه
-Calendar=تقویم
-Cancel=انصراف
-Caught up=به‌روز
-Change deadline=تغییر مهلت
-Chemistry=شیمی
-Choose a date=انتخاب تاریخ
-Choose a deadline=انتخاب مهلت
-Choose a task…=انتخاب کار…
-Clear date=پاک‌کردن تاریخ
-Clock=ساعت
-Close=بستن
-Close search=بستن جستجو
-Compare with=مقایسه با
-Connect and sync=اتصال و همگام‌سازی
-Copy=کپی
-Countdown to Konkour=شمارش معکوس کنکور
-Custom=دلخواه
-Custom order=ترتیب دلخواه
-Custom range=بازه دلخواه
-Customize habits=شخصی‌سازی عادت‌ها
-Date=تاریخ
-Day=روز
-Day planner=برنامه روزانه
-Deadline=مهلت
-Delete exam=حذف آزمون
-Delete task=حذف کار
-Disconnect=قطع اتصال
-Discrete Mathematics=ریاضیات گسسته
-Drag to reorder=برای جابه‌جایی بکشید
-Due earlier=مهلت زودتر
-Due soon=مهلت نزدیک
-due soon=مهلت نزدیک
-Edit habits=ویرایش عادت‌ها
-✎ Edit exam=✎ ویرایش آزمون
-English=زبان انگلیسی
-Exam date=تاریخ آزمون
-Exam name=نام آزمون
-Exams=آزمون‌ها
-Export backup=خروجی پشتیبان
-Family Management=مدیریت خانواده
-Filter tasks by subject=فیلتر کارها بر اساس درس
-Freeze=فریز
-Freeze history=تاریخچه فریزها
-Friday=جمعه
-From=از
-Fullscreen=تمام‌صفحه
-Got it=متوجه شدم
-Green highlight=هایلایت سبز
-Gregorian=میلادی
-Habit tracker=پیگیری عادت‌ها
-Habits=عادت‌ها
-Habits checked=عادت‌های انجام‌شده
-Health & Hygiene=سلامت و بهداشت
-Highlight=هایلایت
-Hours=ساعت
-Hrs=ساعت
-Import=ورودی
-Insights=آمار و تحلیل
-Last 30 days=۳۰ روز اخیر
-Linear Algebra=جبر خطی
-Literature=ادبیات
-Log a task that is not in the plan=ثبت کاری که در برنامه نیست
-Log this time to=ثبت این زمان برای
-Logged, not planned=ثبت‌شده، برنامه‌ریزی‌نشده
-Longest streak=بلندترین زنجیره
-Missed=از دست رفته
-Monday=دوشنبه
-Month=ماه
-More=بیشتر
-Menu=منو
-Next Exam=آزمون بعدی
-Next day=روز بعد
-Next month=ماه بعد
-Next period=بازه بعد
-No subject=بدون درس
-Normal text=متن عادی
-Not yet=هنوز نه
-Notes=یادداشت‌ها
-Notes for this day=یادداشت‌های این روز
-On pace=طبق برنامه
-Open menu=باز کردن منو
-Open school tasks=باز کردن کارهای مدرسه
-Open this day=باز کردن این روز
-Open exam=باز کردن آزمون
-Open →=باز کردن ←
-Open day →=باز کردن روز ←
-Pages, chapters, lectures…=صفحه‌ها، فصل‌ها، جلسه‌ها…
-Period=بازه
-Physics=فیزیک
-Pink highlight=هایلایت صورتی
-Plan a task for this day=برنامه‌ریزی کار برای این روز
-Plan next 3 for today=۳ کار بعدی را برای امروز برنامه‌ریزی کن
-Planned time=زمان برنامه‌ریزی‌شده
-Planner view=نمای برنامه‌ریز
-Previous day=روز قبل
-Previous exams · catch up=آزمون‌های قبلی · جبران
-Previous month=ماه قبل
-Previous period=بازه قبل
-Protect my streak automatically=حفظ خودکار زنجیره من
-Question limit=سقف تعداد سؤال
-Questions=سؤال‌ها
-Questions solved=سؤال‌های حل‌شده
-Questions solved (optional)=سؤال‌های حل‌شده (اختیاری)
-Recently added=به‌تازگی اضافه‌شده
-Remove=حذف
-Repository (username/name)=مخزن (نام‌کاربری/نام)
-Reset=بازنشانی
-Saturday=شنبه
-Save exam=ذخیره آزمون
-Save habits=ذخیره عادت‌ها
-Save sharing=ذخیره اشتراک
-School general subjects=درس‌های عمومی مدرسه
-School general tasks=عمومی و تشریحی اختصاصی
-School tasks due soon=کارهای مدرسه با مهلت نزدیک
-Search=جستجو
-Search ( / )=جستجو ( / )
-Shamsi=شمسی
-Share task across exams=اشتراک کار بین آزمون‌ها
-Show=نمایش
-Social Identity=هویت اجتماعی
-Sort=مرتب‌سازی
-Start=شروع
-Status=وضعیت
-Stopwatch=کرنومتر
-Streak freezes=فریزهای زنجیره
-Studied=مطالعه‌شده
-Study activity=فعالیت مطالعه
-Study streak=زنجیره مطالعه
-Study time=زمان مطالعه
-Study time today=زمان مطالعه امروز
-Study time · last 7=زمان مطالعه · ۷ روز اخیر
-Subject=درس
-Sunday=یکشنبه
-Sync=همگام‌سازی
-Sync with a private GitHub repository=همگام‌سازی با مخزن خصوصی گیت‌هاب
-Task added.=کار اضافه شد.
-Task log=گزارش کار
-Task name=نام کار
-Tasks=کارها
-Tasks by subject=کارها بر اساس درس
-Tasks, exams, notes or a date…=کارها، آزمون‌ها، یادداشت‌ها یا تاریخ…
-Theology=دین و زندگی
-This date only=فقط این تاریخ
-This week=این هفته
-Thursday=پنجشنبه
-Time is up!=زمان تمام شد!
-Time spent=زمان صرف‌شده
-Timer=تایمر
-Timer mode=حالت تایمر
-To=تا
-To do=در انتظار انجام
-Undone=انجام‌نشده
-Today=امروز
-Tuesday=سه‌شنبه
-Upcoming exams=آزمون‌های پیش‌رو
-Use GitHub copy=استفاده از نسخه گیت‌هاب
-Use a freeze=استفاده از فریز
-Use this device’s copy=استفاده از نسخه این دستگاه
-Wednesday=چهارشنبه
-Week=هفته
-Weekday=روز هفته
-What stands out=نکات برجسته
-Where your time and questions went=زمان و سؤال‌هایتان کجا رفت
-Year=سال
-Your study streak=زنجیره مطالعه شما
-Your tasks=کارهای شما
-Your workspace=فضای کار شما
-Sa=ش
-Su=ی
-Mo=د
-Tu=س
-We=چ
-Th=پ
-Fr=ج
-language=زبان
-calendar=تقویم
-my workspace=فضای کار من
-my plan=برنامه من
-focus=تمرکز
-exams=آزمون‌ها
-next exam=آزمون بعدی
-school · general subjects=مدرسه · درس‌های عمومی
-my nook / exams=گوشه من / آزمون‌ها
-my nook / focus=گوشه من / تمرکز
-my nook / planning=گوشه من / برنامه‌ریزی
-my nook / routine=گوشه من / روتین
-my nook / school work=گوشه من / کار مدرسه
-your data=داده‌های شما
-to Konkour=تا کنکور
-Cover image saved.=تصویر جلد ذخیره شد.
-Export failed.=خروجی گرفتن ناموفق بود.
-Task reopened. Its logged time is kept.=کار دوباره باز شد. زمان ثبت‌شده‌اش حفظ شد.
-Sync stopped: check your token.=همگام‌سازی متوقف شد: توکن را بررسی کنید.
-Streak freeze used. Your streak is protected.=فریز استفاده شد. زنجیره شما محافظت می‌شود.
-Enter a study time greater than 0 minutes.=زمان مطالعه‌ای بیشتر از ۰ دقیقه وارد کنید.
-~Completed=تکمیل‌شد
-~Done=انجام‌شد
-~History=تاریخچه
-~Due=مهلت
-~Log time=ثبت زمان
-~Log=ثبت
-~Logged=ثبت‌شد
-~Undo=بازگردانی
-~Save log=ذخیره گزارش
-~Save & complete=ذخیره و تکمیل
-~Time spent=زمان صرف‌شده
-~tasks=کار
-~task=کار
-~days=روز
-~day=روز
-~hours=ساعت
-~hour=ساعت
-~minutes=دقیقه
-~minute=دقیقه
-~min=دقیقه
-~hrs=ساعت
-~Jump to date=رفتن به تاریخ
-~Day notes=یادداشت‌های روز
-~Up next=در ادامه
-`;
-      const FA = new Map(), FA_SUB = new Map();
-      FA_PAIRS.split('\n').forEach(line => {
-        const sub = line[0] === '~' && line.indexOf('=') > 1, at = line.indexOf('=', 1);
-        if (at < 1) return;
-        const en = (sub ? line.slice(1, at) : line.slice(0, at)).toLowerCase(), fa = line.slice(at + 1);
-        FA.set(en, fa); if (sub) FA_SUB.set(en, fa);
-      });
-      const FA_RE = new RegExp('\\b(' + [...FA_SUB.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi');
-      function tr(text) {   // whole-string match first, then known words inside short strings
-        if (UI_LANG !== 'fa' || !text) return text;
-        const core = text.trim(); if (!core) return text;
-        let out = FA.get(core.toLowerCase());
-        if (out === undefined) out = core.length <= 60 ? core.replace(FA_RE, m => FA_SUB.get(m.toLowerCase())) : core;
-        return text.replace(core, () => faDigits(out));
-      }
-      const nativeConfirm = window.confirm.bind(window);
-      window.confirm = message => nativeConfirm(tr(message));
-      const TR_ATTRS = ['placeholder', 'title', 'aria-label'], TR_SKIP = 'script,style,textarea,[contenteditable],.katex,#langSeg';
+      /* ===== Language: with Farsi selected, subject names (and the two field names) show in Farsi ===== */
+      const FA_NAMES = {
+        'Calculus': 'حسابان', 'Precalculus': 'پیش‌حسابان', 'Linear Algebra': 'جبر خطی', 'Basics of Geometry': 'مبانی هندسه',
+        'Discrete Mathematics': 'ریاضیات گسسته', 'Statistics and Probability': 'آمار و احتمال', 'Mathematics': 'ریاضی', 'Basics of Mathematics': 'ریاضی پایه',
+        'Physics': 'فیزیک', 'Basics of Physics': 'فیزیک پایه', 'Chemistry': 'شیمی', 'Basics of Chemistry': 'شیمی پایه', 'Biology': 'زیست‌شناسی', 'Geology': 'زمین‌شناسی',
+        'Literature': 'ادبیات', 'Arabic': 'عربی', 'Theology': 'دین و زندگی', 'Health & Hygiene': 'سلامت و بهداشت', 'English': 'زبان انگلیسی',
+        'Social Identity': 'هویت اجتماعی', 'Family Management': 'مدیریت خانواده', 'Physics and Mathematics': 'ریاضی-فیزیک', 'Shamsi': 'شمسی', 'Gregorian': 'میلادی', 'Empirical Sciences': 'تجربی'
+      };
+      const TR_SKIP = 'script,style,textarea,input,[contenteditable],#langSeg';
       const trSaved = new WeakMap();
-      function trAttrs(el) {
-        TR_ATTRS.forEach(a => {
-          const v = el.getAttribute && el.getAttribute(a); if (!v) return;
-          const saved = (el._en = el._en || {})[a];
-          if (saved && saved.fa === v) return;
-          const fa = tr(v); if (fa !== v) { el._en[a] = { en: v, fa }; el.setAttribute(a, fa); }
-        });
-      }
       function trNode(node) {
         if (node.nodeType === 3) {
-          const el = node.parentElement; if (!el || el.closest(TR_SKIP)) return;
+          const el = node.parentElement, core = node.nodeValue.trim();
+          if (!el || !FA_NAMES[core] || el.closest(TR_SKIP)) return;
           const saved = trSaved.get(node); if (saved && saved.fa === node.nodeValue) return;
-          const fa = tr(node.nodeValue); if (fa !== node.nodeValue) { trSaved.set(node, { en: node.nodeValue, fa }); node.nodeValue = fa; }
-        } else if (node.nodeType === 1 && !node.closest(TR_SKIP)) { trAttrs(node); node.childNodes.forEach(trNode); }
+          const fa = node.nodeValue.replace(core, FA_NAMES[core]);
+          trSaved.set(node, { en: node.nodeValue, fa }); node.nodeValue = fa;
+        } else if (node.nodeType === 1 && !node.closest(TR_SKIP)) node.childNodes.forEach(trNode);
       }
       function trRevert() {
         const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         for (let n = walk.nextNode(); n; n = walk.nextNode()) { const s = trSaved.get(n); if (s && s.fa === n.nodeValue) n.nodeValue = s.en; trSaved.delete(n); }
-        document.querySelectorAll('*').forEach(el => {
-          if (!el._en) return;
-          for (const a in el._en) if (el.getAttribute(a) === el._en[a].fa) el.setAttribute(a, el._en[a].en);
-          el._en = null;
-        });
       }
       function applyLanguage(lang) {
         UI_LANG = lang; localStorage.setItem('sn-lang', lang);
-        document.documentElement.lang = lang; document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
         document.querySelectorAll('#langSeg button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
         if (lang === 'fa') trNode(document.body); else trRevert();
-        document.querySelectorAll('[data-nook-date-picker]').forEach(i => i._showDate());
       }
       new MutationObserver(records => {
         if (UI_LANG !== 'fa') return;
-        records.forEach(r => r.type === 'childList' ? r.addedNodes.forEach(trNode) : r.type === 'attributes' ? trAttrs(r.target) : trNode(r.target));
-      }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TR_ATTRS });
+        records.forEach(r => r.type === 'childList' ? r.addedNodes.forEach(trNode) : trNode(r.target));
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
       $('langSeg').addEventListener('click', e => {
-        const b = e.target.closest('button'); if (!b || b.dataset.lang === UI_LANG) return;
-        applyLanguage(b.dataset.lang); render();
+        const b = e.target.closest('button'); if (b && b.dataset.lang !== UI_LANG) { applyLanguage(b.dataset.lang); render(); }
       });
       function refreshTrackUI() {
         document.querySelectorAll('#trackSeg button').forEach(b => b.classList.toggle('active', b.dataset.track === TRACK));
@@ -8775,8 +8466,8 @@ Enter a study time greater than 0 minutes.=زمان مطالعه‌ای بیشت
         document.addEventListener('pointerdown', event => {
           if (current && !menu.contains(event.target) && !current.trigger.contains(event.target)) close(false);
         }, true);
-        window.addEventListener('resize', () => close(false));
-        window.addEventListener('scroll', event => { if (current && !menu.contains(event.target)) close(false); }, true);
+        window.addEventListener('resize', () => { if (!matchMedia('(pointer: coarse)').matches) close(false); });   // phones fire resize for the keyboard and address bar
+        window.addEventListener('scroll', event => { if (current && !menu.contains(event.target) && Date.now() - lastTap > 700) close(false); }, true);
 
         document.querySelectorAll('select').forEach(enhance);
         // Anything added later (a future dialog, a dynamically built form) gets the same component.
@@ -8826,9 +8517,9 @@ Enter a study time greater than 0 minutes.=زمان مطالعه‌ای بیشت
           const nav = (text, label, n) => { const b = make('button', 'nook-date-nav', text); b.type = 'button'; b.setAttribute('aria-label', label); b.addEventListener('click', () => { view = addMonths(view, n); render(); }); return b; };
           head.append(nav('‹', 'Previous month', -1), make('strong', '', formatDate(view, { month: 'long', year: 'numeric' })), nav('›', 'Next month', 1));
           const week = make('div', 'nook-date-week');
-          ['Sa', 'Su', 'Mo', 'Tu', 'We', 'Th', 'Fr'].forEach(day => week.append(make('span', '', day)));
+          weekNames(true).forEach(day => week.append(make('span', '', day)));
           const grid = make('div', 'nook-date-days');
-          const first = monthStart(view), start = shiftDate(first, -((parseISO(first).getDay() + 1) % 7));
+          const first = monthStart(view), start = shiftDate(first, -weekIdx(first));
           const selected = target.value, today = todayISO();
           const allowed = v => !((target.min && v < target.min) || (target.max && v > target.max));
           for (let i = 0; i < 42; i++) {
@@ -8860,7 +8551,8 @@ Enter a study time greater than 0 minutes.=زمان مطالعه‌ای بیشت
           const left = Math.max(10, Math.min(window.innerWidth-width-10, rect.left));
           let top = rect.bottom + 8;
           if (top + height > window.innerHeight) top = Math.max(10, rect.top-height-8);
-          popup.style.left = `${left}px`; popup.style.top = `${top}px`;
+          if (window.innerWidth <= 600) { popup.style.left = `${(window.innerWidth - width) / 2}px`; popup.style.top = `${Math.max(10, (window.innerHeight - height) / 2)}px`; }
+          else { popup.style.left = `${left}px`; popup.style.top = `${top}px`; }
         }
         document.addEventListener('click', event => {
           const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
@@ -8875,9 +8567,9 @@ Enter a study time greater than 0 minutes.=زمان مطالعه‌ای بیشت
           if (event.key === 'Escape') { event.preventDefault(); close(); }
           else if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (!popup.matches(':popover-open')) popup.showPopover(); render(); }
         });
-        window.addEventListener('resize', close);
+        window.addEventListener('resize', () => { if (!matchMedia('(pointer: coarse)').matches) close(); });
         window.addEventListener('scroll', event => {
-          if (event.target === popup) return;
+          if (event.target === popup || Date.now() - lastTap < 700) return;   // tapping an input can scroll it into view
           close();
         }, true);
       }
